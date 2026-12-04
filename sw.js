@@ -1,5 +1,5 @@
 /* Offline-Speicher für Kompass Geschichte. Bei jeder neuen Version VERSION erhöhen. */
-const VERSION='kg-2026-12-04-1';
+const VERSION='kg-2026-12-04-2';
 const FILES=['./','index.html','manifest.json','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSION).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
