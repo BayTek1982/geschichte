@@ -161,9 +161,10 @@ h1{font-family:var(--mono);font-weight:800;letter-spacing:.03em;font-size:clamp(
 }
 @media (max-width:420px){.prog{display:none}}
 </style>
+<style id="kz-zurueck-css">.kz-zurueck{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;font:700 13px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:inherit;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:10px;padding:8px 12px;margin-right:10px;background:color-mix(in srgb,currentColor 6%,transparent);white-space:nowrap}.kz-zurueck:hover{border-color:color-mix(in srgb,currentColor 50%,transparent)}@media (max-width:460px){.kz-zurueck .kzt{display:none}.kz-zurueck{padding:8px 11px;margin-right:6px}}.kz-zurueck.frei{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:9999;background:color-mix(in srgb,Canvas 85%,transparent);backdrop-filter:blur(8px)}</style>
 </head>
 <body>
-<header>
+<header><a class="kz-zurueck" href="https://start.kompassapps.de" aria-label="Zurück zur Startseite">‹<span class="kzt"> Zurück</span></a>
   <svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0f1620"/><line x1="5" y1="20" x2="29" y2="20" stroke="#dfe6ef" stroke-width="2"/><path d="M29 20l-4-3v6z" fill="#dfe6ef"/><circle cx="10" cy="20" r="3" fill="#f5c542"/><circle cx="17" cy="20" r="3" fill="#4c9aff"/><circle cx="24" cy="20" r="3" fill="#f0605d"/><path d="M17 6l4 8h-8z" fill="#f5c542"/></svg>
   <button class="brand" id="brand">KOMPASS GESCHICHTE<small>KOMPASS SCHULE · GESCHICHTE VERSTEHEN</small></button>
   <div class="theme" role="group" aria-label="Darstellung"><button data-m="dark" title="Dunkel">☾<span class="tl"> Dunkel</span></button><button data-m="light" title="Hell">☀<span class="tl"> Hell</span></button><button data-m="auto" title="Automatisch">◐<span class="tl"> Auto</span></button></div>
@@ -975,5 +976,6 @@ updProg();route();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&/kompassapps\.de$/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
 </script>
+<script src="kompass-farben.js"></script>
 </body>
 </html>
