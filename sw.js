@@ -1,6 +1,6 @@
 /* Offline-Speicher für Kompass Geschichte. Bei jeder neuen Version VERSION erhöhen. */
-const VERSION='kg-2026-12-04-4-k22';
-const FILES=['./','index.html','manifest.json','icon.svg','icon-192.png','icon-512.png'];
+const VERSION='kg-2026-12-23-1';
+const FILES=['./','index.html','manifest.json','icon.svg','icon-192.png','icon-512.png','kompass-farben.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSION).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
